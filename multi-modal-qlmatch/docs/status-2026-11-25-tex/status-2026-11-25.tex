@@ -52,10 +52,8 @@
       hit-level agreement with WC barely moves (0.50--0.60). P3 is \bad{more width-sensitive}: the data/sim width mismatch is still the main limit.
     \item \textbf{P3 + data-like-width fine-tune} (added 27 Nov): hit agreement with WC on data \good{0.81--0.83}, the best simulation-trained
       result; but it tags flash-coincident cosmic charge (off-beam $\nu$ charge 1.9--3.0\%, event displays).
-    \item \textbf{P3 + real-data fine-tune with WC labels} (27 Nov): off-beam $\nu$ charge 0.06--0.08\%, beam-on excess $\approx$46 points
-      (WC 39), simulation T1 at data-like widths 0.95. Best model on data so far.
-    \item \textbf{Width-robust pretraining} (29 Nov): one model keeps simulation T1 at 0.965 at both nominal and data-like widths; real-data
-      fine-tune from it running. \textbf{Next}: the ablations.
+    \item \textbf{P3 + real-data fine-tune with WC labels} (27 Nov): off-beam $\nu$ charge 0.06--0.08\%, beam-on excess $\approx$46 points (WC 39).
+    \item \textbf{Width-robust pretraining} (29 Nov): sim T1 0.965 at both widths; + real-data fine-tune (R1rw) = best model overall. \textbf{Next}: ablations.
   \end{itemize}
 \end{frame}
 
@@ -390,6 +388,8 @@
     P3 & 0.964--0.966 & \bad{0.81--0.85} & 0.50--0.60 & 1.2--9.4\% $\to$ 0.20--0.36\% & 38.6--40.4\% \\
     P3 + width FT & \bad{0.87--0.90} & 0.965 & 0.81--0.83 & 1.9--3.0\% $\to$ 0.28--0.36\% & 41.4--41.6\% \\
     R1 (P3 + width + real-data WC FT) & 0.875--0.890 & 0.948--0.950 & 0.83 & 0.06--0.08\% & 51.3--52.1\% \\
+    \midrule
+    \textbf{R1rw}: F1 + real-data WC FT (as R1) & \good{0.943--0.948} & \good{0.948--0.950} & \good{0.83} & \good{0.06--0.07\%} & \good{50.9--51.9\%} \\
     \bottomrule
   \end{tabular}}\\[4pt]
   \raggedright\footnotesize
@@ -397,7 +397,8 @@
     \item \textbf{The trade-off is gone:} F1 keeps simulation T1 at 0.965 at both widths; T2--T5 unchanged from P3.
     \item \textbf{Pretraining does most of it:} with a nominal fine-tune (F2) data-like T1 is still 0.96 (P3: 0.81--0.85).
     \item \textbf{Best simulation-trained data agreement} (0.84). Off-beam $\nu$ charge is still 3--5\% raw (flash-coincident cosmics); gating or a real-data fine-tune removes it.
-    \item \textbf{Running:} R1's real-data WC fine-tune started from F1 (3 seeds).
+    \item \textbf{R1rw (F1 + real-data WC fine-tune) is the best model overall:} on data it equals R1 (off-beam $\nu$ charge 0.06--0.07\%,
+      beam-on excess $\approx$45 points), and it keeps simulation T1 at 0.94--0.95 at both widths (R1: 0.88 nominal).
   \end{itemize}
 \end{frame}
 
@@ -436,7 +437,7 @@
     & step & what it answers & cost (\code{LArTPC\_FM}) \\
     \midrule
     1 & \textbf{P3 fine-tune with data-like widths} (\code{--width sbnd}, 3 seeds) --- \good{done 25 Nov} & yes: data hit agreement 0.81--0.83 (previous slide) & $\approx$3 node-h used \\
-    2 & \textbf{P3 pretraining with randomised widths} --- \good{done 29 Nov} & yes: sim T1 0.965 at both widths; real-data WC fine-tune from it running & $\approx$7 node-h used \\
+    2 & \textbf{P3 pretraining with randomised widths} --- \good{done 29 Nov} & yes: sim T1 0.965 at both widths; + real-data WC fine-tune (R1rw) = best model overall & $\approx$8 node-h used \\
     3 & \textbf{P3 + short real-data fine-tune with WC labels} (\code{docs/plan-p3-realdata-ft.md}) --- \good{done 27 Nov} & yes: off-beam $\nu$ charge 0.06\%, beam-on excess 46 pts, sim T1 0.95 & $\approx$1.5 node-h used \\
     4 & \textbf{Ablations} (former P0--P2): drop the CNN stem, the blob tokens, \code{pos3d}, the 3D head one at a time; CL vs C+XF & which part of P3 gives the gain & $\approx$3.5 node-h each \\
     5 & \textbf{Second simulation/data difference}: low-charge hits / noise and light timing (C+XF drops without width sensitivity) & what else separates data from simulation & $<$1 node-h (test-time) \\
@@ -446,7 +447,7 @@
     \bottomrule
   \end{tabular}\\[6pt]
   \raggedright\footnotesize
-  \textbf{Suggested order} (updated 29 Nov): 4 (ablations) for the paper, on the width-robust recipe; reference model on data = the real-data WC fine-tune of the width-robust model (running).
+  \textbf{Suggested order} (updated 29 Nov): 4 (ablations) for the paper, on the reference recipe: width-robust pretraining $\to$ random-width simulation fine-tune $\to$ short real-data WC fine-tune (R1rw).
 \end{frame}
 
 %=====================================================================
