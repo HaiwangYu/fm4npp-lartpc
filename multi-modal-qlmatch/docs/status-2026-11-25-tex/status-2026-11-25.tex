@@ -27,7 +27,7 @@
 \subtitle{What was done since 13 November, where we stand, and options for the next steps}
 \author{Haiwang Yu}
 \institute{fm4npp-lartpc \;\textbullet\; issues \iss{14} (SBND real data), \iss{15} (3D survey), \iss{16} (P3)}
-\date{25 November 2026 (updated 29 November: data-like widths, real-data fine-tune, width-robust pretraining)}
+\date{25 November 2026 (updated 30 November: data-like widths, real-data fine-tune, width-robust pretraining, displays)}
 
 \begin{document}
 
@@ -400,6 +400,19 @@
     \item \textbf{R1rw (F1 + real-data WC fine-tune) is the best model overall:} on data it equals R1 (off-beam $\nu$ charge 0.06--0.07\%,
       beam-on excess $\approx$45 points), and it keeps simulation T1 at 0.94--0.95 at both widths (R1: 0.88 nominal).
   \end{itemize}
+\end{frame}
+
+\begin{frame}{Event displays: R1rw vs Wire-Cell on real data (added 30 Nov)}
+  \centering
+  \includegraphics[width=0.495\linewidth]{figs/disp_r1rw_on_extra.png}\hfill
+  \includegraphics[width=0.495\linewidth]{figs/disp_r1rw_on_missed.png}\\[3pt]
+  \raggedright\scriptsize
+  \textbf{Left:} beam-on, shower-like cluster in TPC 1 under a 70k-PE in-time flash, no WC candidate: R1rw, R1 and F1 tag it; predicted light matches the measured PMT pattern (likely a $\nu$ WC missed).
+  \textbf{Right:} beam-on, WC candidate = one long track that WC's own cosmic tagger removes: R1rw rejects it (p = 0.16); F1, without real data, tagged it.\\[2pt]
+  \textbf{40 pages} (held-out files, \code{p3/displays\_r1rw}): 10 random beam-on, 10 random off-beam, 5 per disagreement group.
+  Random off-beam: R1rw tags nothing (F1: 17--1,058 hits). Random beam-on: hits only in selected events; agreement with WC 0.97--0.99 where both select.
+  R1rw-only selections are compact objects under bright in-time flashes (some plausibly $\nu$s WC missed).
+  Residual off-beam $\nu$ charge (0.06\%): e.g. small clusters with a dim in-window flash.
 \end{frame}
 
 \begin{frame}{Reading}
