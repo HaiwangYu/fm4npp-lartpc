@@ -8,8 +8,9 @@ files, maps events to the full data corpus by (sample, run, subrun, event) and w
   on_evt     beam-on selected by the model at WC's off-beam pass rate, no WC candidate (event score)
   off_nu     off-beam: charge the model calls nu (q_model)
 Each group draws N at random from the top TOP events of its measure.
+--n-random K adds on_rand / off_rand: K random held-out beam-on / off-beam events (an unbiased view).
 
-python scripts/p3_display_pick.py EVAL_DIR OUT.json [--n 10] [--top 200] [--seed 0]
+python scripts/p3_display_pick.py EVAL_DIR OUT.json [--n 10] [--top 200] [--seed 0] [--n-random 0] [--label NAME]
 """
 import argparse
 import glob
@@ -37,6 +38,8 @@ def main():
     ap.add_argument("--n", type=int, default=10)
     ap.add_argument("--top", type=int, default=200)
     ap.add_argument("--seed", type=int, default=0)
+    ap.add_argument("--n-random", type=int, default=0)
+    ap.add_argument("--label", default="P3 + data-like widths", help="model name in the page titles")
     a = ap.parse_args()
     rng = np.random.default_rng(a.seed)
     on, off = load(a.eval_dir, "on"), load(a.eval_dir, "off")
@@ -56,6 +59,9 @@ def main():
                    "selected by the model, no Wire-Cell candidate"),
         "off_nu": ("off", off, off["q_model"], None, "off-beam charge the model calls ν"),
     }
+    if a.n_random:      # unbiased view: random held-out events (score = random, top = all)
+        groups = {"on_rand": ("on", on, rng.random(len(on["run"])), None, "random beam-on event"),
+                  "off_rand": ("off", off, rng.random(len(off["run"])), None, "random off-beam event"), **groups}
     dc = Corpus(DATA)
     key = lambda s, r, sr, e: (np.asarray(s, np.int64) << 60) | (np.asarray(r, np.int64) << 40) | \
         (np.asarray(sr, np.int64) << 20) | np.asarray(e, np.int64)
@@ -64,12 +70,13 @@ def main():
     out = {}
     for g, (kind, d, score, mask, title) in groups.items():
         idx = np.flatnonzero(mask if mask is not None else np.ones(len(score), bool))
+        n = a.n_random if g.endswith("_rand") else a.n
         idx = idx[np.argsort(-score[idx])][:a.top]
-        pick = np.sort(rng.choice(idx, min(a.n, len(idx)), replace=False))
+        pick = np.sort(rng.choice(idx, min(n, len(idx)), replace=False))
         k = key(0 if kind == "on" else 1, d["run"][pick], d["subrun"][pick], d["event"][pick])
         j = np.searchsorted(ck[order], k)
         assert (ck[order][j] == k).all(), g
-        out[g] = dict(kind=kind, title=f"{title} (P3 + data-like widths)", gidx=order[j].tolist(),
+        out[g] = dict(kind=kind, title=title if g.endswith("_rand") else f"{title} ({a.label})", gidx=order[j].tolist(),
                       n_candidates=int(len(np.flatnonzero(mask if mask is not None else np.ones(len(score), bool)))),
                       score=score[pick].round(1).tolist())
         print(g, kind, len(pick), "of top", len(idx), "| candidates", out[g]["n_candidates"])
