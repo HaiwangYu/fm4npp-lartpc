@@ -11,6 +11,7 @@ sbnd-h5maker 0.6 HDF5 was made from.
 | 1. FM scores | `fm_infer.py` | GPU node, `QLFM_DETECTOR=sbnd`, pimm venv for P3/R1rw | a finished run (e.g. R1rw), a qlfm cache, an event list | `<run>_<subrun>_<event>.npz`: per-hit p(ν) in hit_table order, event score |
 | 2. FM → BEE | `fm2bee.py` | CPU | the 0.6 HDF5, step-1 output | `<rse>/fm.json`, `fm-nu.json`, `fm-summary.json` |
 | 3. Wire-Cell → BEE | kept Bee zips (selected events), or production step 2 on the tar (`mabc-pr.zip`) + `qlpc2op.py` (light) | Aurora / FNAL | `<pair>.qlpctree.tar.gz` | BEE event folders with Wire-Cell charge and light |
+| 3b. collect | `wc_collect.py` | CPU | per-pair step-2 `mabc-pr.zip` + `mabc-pr-order.tsv` + qlpctree tar | one Wire-Cell zip of the chosen events (renumbered) with `<k>-op.json` from `qlpc2op.py` |
 | 4. merge | `bee_merge.py` | CPU | a Wire-Cell zip + the `fm2bee.py` dir | one BEE zip: every Wire-Cell file unchanged, `<n>-fm.json` and `<n>-fm-nu.json` added (matched by run/subrun/event) |
 
 ## FM points (`fm2bee.py`)
@@ -35,3 +36,12 @@ python bee-utilities/fm_infer.py --run $L/p3/wcft/R1rw/f1_s0 --corpus $L/cache/v
 python bee-utilities/fm2bee.py --h5 nuecc_data.h5 --h5 ncsb_data.h5 --fm $L/bee/fm/R1rw_s0 --out $L/bee/fm2bee/R1rw_s0
 python bee-utilities/bee_merge.py --wc nuecc-bee.zip --fm $L/bee/fm2bee/R1rw_s0 --out nuecc-selected-wc-fm-R1rw.zip
 ```
+
+## Example (the 40 FermiGrid display events)
+```bash
+python bee-utilities/wc_collect.py --src $D/bee/src --events $D/bee/requests/events.tsv --match 'r1rw_display/*' --out display40-wc.zip
+python bee-utilities/fm2bee.py --h5 <pair h5> ... --fm $L/bee/fm/R1rw_s0 --keys keys_display40.txt --out $L/bee/fm2bee/R1rw_s0
+python bee-utilities/bee_merge.py --wc display40-wc.zip --fm $L/bee/fm2bee/R1rw_s0 --out display40-wc-fm-R1rw.zip
+bee-utilities/upload-to-bee.sh display40-wc-fm-R1rw.zip
+```
+Check on the 40 events: 647 Wire-Cell clusters. FM and Wire-Cell points of the same cluster agree in count (ratio 1.00 for all) and centroid (0.68 cm median, 1.0 cm max). The same ~0.7 cm offset is already between Wire-Cell's Bee points and the HDF5 blob centres.
