@@ -27,7 +27,7 @@
 \subtitle{What was done since 13 November, where we stand, and options for the next steps}
 \author{Haiwang Yu}
 \institute{fm4npp-lartpc \;\textbullet\; issues \iss{14} (SBND real data), \iss{15} (3D survey), \iss{16} (P3)}
-\date{25 November 2026 (updated 30 November: data-like widths, real-data fine-tune, width-robust pretraining, displays)}
+\date{25 November 2026 (updated 4 December: data-like widths, real-data fine-tune, width-robust pretraining, displays, BEE)}
 
 \begin{document}
 
@@ -413,6 +413,34 @@
   Random off-beam: R1rw tags nothing (F1: 17--1,058 hits). Random beam-on: hits only in selected events; agreement with WC 0.97--0.99 where both select.
   R1rw-only selections are compact objects under bright in-time flashes (some plausibly $\nu$s WC missed).
   Residual off-beam $\nu$ charge (0.06\%): e.g. small clusters with a dim in-window flash.
+\end{frame}
+
+\begin{frame}{BEE 3D event displays: Wire-Cell vs FM (R1rw) on real data (added 4 Dec, \iss{17})}
+  \scriptsize
+  \centering
+  \renewcommand{\arraystretch}{1.15}
+  \fitw{\begin{tabular}{lrl}
+    \toprule
+    set & events & BEE link \\
+    \midrule
+    Selected $\nu_e$ CC (Lynn) & 48 & \href{https://www.phy.bnl.gov/twister/bee/set/292ff2f1-fdfc-45ec-988d-3a34fdde897d/event/list/}{\texttt{bee/set/292ff2f1-fdfc-45ec-988d-3a34fdde897d}} \\
+    Selected NC sideband (Lynn) & 19 & \href{https://www.phy.bnl.gov/twister/bee/set/0b28b60d-45a7-481d-a893-a74c0be5aedc/event/list/}{\texttt{bee/set/0b28b60d-45a7-481d-a893-a74c0be5aedc}} \\
+    Smoke test: random beam-on & 10 & \href{https://www.phy.bnl.gov/twister/bee/set/5ac827ec-cb25-4c50-b54f-41b3b6165181/event/list/}{\texttt{bee/set/5ac827ec-cb25-4c50-b54f-41b3b6165181}} \\
+    R1rw display events (beam-on + off-beam) & 40 & \href{https://www.phy.bnl.gov/twister/bee/set/5fe78af4-657d-441d-bcfc-bf93b1512ef1/event/list/}{\texttt{bee/set/5fe78af4-657d-441d-bcfc-bf93b1512ef1}} \\
+    \bottomrule
+  \end{tabular}}\\[2pt]
+  {\tiny All on \texttt{https://www.phy.bnl.gov/twister/bee/}. 40-event set: 0--4 off-beam $\nu$ charge, 5--14 random off-beam, 15--19 R1rw-only selections, 20--24 extra $\nu$ charge,
+  25--29 missed WC charge, 30--39 random beam-on (run/subrun/event: \code{bee/zip/*-order.txt}).}\\[4pt]
+  \raggedright\footnotesize
+  \begin{itemize}\setlength{\itemsep}{2pt}
+    \item \textbf{Layers per event:} Wire-Cell's (\code{clustering-pr-global} = the clusters behind our labels, taggers, track/shower/vertex, \code{op} light) +
+      \textbf{\code{fm}} (all FM points; colour by cluster: 1 = $\nu$, 0 = cosmic) + \textbf{\code{fm-nu}} (only the points R1rw calls $\nu$).
+    \item \textbf{FM points:} R1rw per-hit $\nu$ score carried to the Wire-Cell 3D blobs (charge-weighted), Wire-Cell's own number of points per blob, sampled in the blob's
+      slices and wire strips, t0-corrected x as Wire-Cell.
+    \item \textbf{Checks:} same point count per cluster as Wire-Cell (all 647 clusters of the 40 events), centroids within 0.7 cm (max 1.0);
+      selected events: FM tags 0.93--0.94 of WC's candidate charge, $\ge$0.99 of FM-$\nu$ charge is inside WC candidates, 67/67 selected.
+    \item \textbf{Wire-Cell source:} the same step-1 qlmatching files and WCT 0.38.0 runtime as our 0.6 HDF5. Tools: \code{multi-modal-qlmatch/bee-utilities/}.
+  \end{itemize}
 \end{frame}
 
 \begin{frame}{Reading}
