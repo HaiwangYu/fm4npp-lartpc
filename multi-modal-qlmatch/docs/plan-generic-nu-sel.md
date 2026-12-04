@@ -1,6 +1,6 @@
 # Plan: inclusive-ν efficiency and purity, FM (R1rw) vs Wire-Cell on SBND (#18)
 
-Status: smoke test done (4 Dec 2026). The full run is waiting for the owner's review. Code is in `generic-nu-sel/` (README.md).
+Status: smoke test done (4 Dec 2026). Full run approved by the owner on 4 Dec: R1rw seeds 0–2, no forced beam-off-rate matching, ablations not requested. Code is in `generic-nu-sel/` (README.md).
 
 ## 1. Goal
 
@@ -67,7 +67,7 @@ In the smoke test the beam-off weight is only 0.24: 1k simulated events (5.5e16 
 | FM, efficiency = WC 1–2 | 0.835 | 0.727 ± 0.023 | 0.963 | 0.595 | 0.6% |
 
 - Option B changes the purities by less than 0.005 in the smoke test.
-- **Background:** most of the selected background is simulated ν events with the vertex outside the FV. For WC 1–2 these are 90 in the AV but outside the FV, and 69 outside the AV, out of 404 selected. There is no reconstructed-vertex FV cut at this stage, the same as for the blue curve.
+- **Background:** most of the selected background is simulated ν events with the vertex outside the FV. For WC 1–2 these are 90 in the AV but outside the FV, and 69 outside the AV, out of 461 selected (weighted: 444 simulated + 70 beam-off × 0.24). There is no reconstructed-vertex FV cut at this stage, the same as for the blue curve.
 - **Cross-check with the reference:** our WC 1–2 νμ CC purity (0.505) is close to Prabhjot's NuCandidate purity (54.8%). Our efficiency (0.96) is higher than his 81%. His first stage, the beam window, already loses 16% (83.9%). Our label's flash window and completeness definition differ, and this still needs to be understood before the plot is compared one to one.
 
 ## 5. Full-run cost
