@@ -120,7 +120,8 @@ def main():
     ap.add_argument("--fm", required=True, help="fm_infer.py output dir")
     ap.add_argument("--out", required=True)
     ap.add_argument("--keys", default=None, help="run subrun event list; default: every event with an FM file")
-    ap.add_argument("--x", default="raw", choices=["raw", "t0cor"], help="blob x: imaging frame or t0-corrected")
+    ap.add_argument("--x", default="t0cor", choices=["raw", "t0cor"],
+                    help="blob x: t0-corrected (default; what Wire-Cell clustering-pr-global shows) or imaging frame")
     ap.add_argument("--thr", type=float, default=0.5)
     ap.add_argument("--seed", type=int, default=0)
     a = ap.parse_args()
