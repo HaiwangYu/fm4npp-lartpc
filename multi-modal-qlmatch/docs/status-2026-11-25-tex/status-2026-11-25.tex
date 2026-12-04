@@ -363,9 +363,14 @@
     \textbf{R2}: P3 + width, cosmic-tagged WC (3 seeds) & 0.854--0.858 / 0.941--0.943 & 0.799--0.803 & 0.954--0.956 & 52.4--53.2\% & 0.04\% \\
     \textbf{R3}: P3, cosmic-tagged WC (1 seed) & 0.831 / 0.940 & 0.796 & 0.957 & 53.5\% & 0.04\% \\
     P3 + width (before) & 0.87--0.90 / 0.965 & 0.81--0.83 & 0.89--0.90 & 41.4--41.6\% & 1.9--3.0\% \\
-    Wire-Cell & 0.93 & -- & -- & 44.8\% & 0.44\% \\
+    Wire-Cell, stages 1--2 (label above) & 0.930 & -- & -- & 44.8\% (off-beam 6.0\%) & 0.44\% \\
+    Wire-Cell, stages 1--3 & 0.916 & -- & -- & 38.7\% (off-beam 3.5\%) & 0.21\% \\
     \bottomrule
-  \end{tabular}}\\[4pt]
+  \end{tabular}}\\[1pt]
+  {\tiny WC stages: 1 = charge-light match in the beam window, 2 = TGM / STM / light-mismatch veto, 3 = PR cosmic tagger (\code{cosmict\_flag} = 0).
+  Model columns are measured against the stages 1--2 label, with the beam-on pass at WC's stages 1--2 off-beam rate (6.0\%).
+  Against stages 1--3, R1 (3 seeds) tags 0.873--0.876 of WC's $\nu$ charge (0.95 inside WC) and selects 47.2--47.9\% of beam-on at WC's 3.5\% off-beam rate
+  (excess $\approx$44 points vs WC 35).}\\[3pt]
   \raggedright\footnotesize
   \begin{itemize}\setlength{\itemsep}{2pt}
     \item \textbf{All three success bars met:} off-beam $\nu$ charge 0.04--0.08\% (below WC's 0.44\%; gating no longer changes it, the hit head itself learned it);
