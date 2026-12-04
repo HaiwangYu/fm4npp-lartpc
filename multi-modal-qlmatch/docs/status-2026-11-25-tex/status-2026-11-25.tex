@@ -430,15 +430,16 @@
     \midrule
     Selected $\nu_e$ CC (Lynn) & 48 & \href{https://www.phy.bnl.gov/twister/bee/set/292ff2f1-fdfc-45ec-988d-3a34fdde897d/event/list/}{\texttt{bee/set/292ff2f1-fdfc-45ec-988d-3a34fdde897d}} \\
     Selected NC sideband (Lynn) & 19 & \href{https://www.phy.bnl.gov/twister/bee/set/0b28b60d-45a7-481d-a893-a74c0be5aedc/event/list/}{\texttt{bee/set/0b28b60d-45a7-481d-a893-a74c0be5aedc}} \\
-    Smoke test: random beam-on & 10 & \href{https://www.phy.bnl.gov/twister/bee/set/5ac827ec-cb25-4c50-b54f-41b3b6165181/event/list/}{\texttt{bee/set/5ac827ec-cb25-4c50-b54f-41b3b6165181}} \\
-    R1rw display events (beam-on + off-beam) & 40 & \href{https://www.phy.bnl.gov/twister/bee/set/5fe78af4-657d-441d-bcfc-bf93b1512ef1/event/list/}{\texttt{bee/set/5fe78af4-657d-441d-bcfc-bf93b1512ef1}} \\
+    Smoke test: random beam-on & 10 & \href{https://www.phy.bnl.gov/twister/bee/set/1b5e84e3-6954-46b4-8de3-76fffd924243/event/list/}{\texttt{bee/set/1b5e84e3-6954-46b4-8de3-76fffd924243}} \\
+    R1rw display events (beam-on + off-beam) & 40 & \href{https://www.phy.bnl.gov/twister/bee/set/e1bf8f31-8800-484f-b44d-e718f011f43a/event/list/}{\texttt{bee/set/e1bf8f31-8800-484f-b44d-e718f011f43a}} \\
     \bottomrule
   \end{tabular}}\\[2pt]
   {\tiny All on \texttt{https://www.phy.bnl.gov/twister/bee/}. 40-event set: 0--4 off-beam $\nu$ charge, 5--14 random off-beam, 15--19 R1rw-only selections, 20--24 extra $\nu$ charge,
   25--29 missed WC charge, 30--39 random beam-on (run/subrun/event: \code{bee/zip/*-order.txt}).}\\[4pt]
   \raggedright\footnotesize
   \begin{itemize}\setlength{\itemsep}{2pt}
-    \item \textbf{Layers per event:} Wire-Cell's (\code{clustering-pr-global} = the clusters behind our labels, taggers, track/shower/vertex, \code{op} light) +
+    \item \textbf{Layers per event:} Wire-Cell's (\code{clustering-pr-global} = the clusters behind our labels, taggers, track/shower/vertex, \code{op} light;
+      FermiGrid sets also \code{img-global} from the step-1 tar, cluster ids = the \code{op} flash numbering) +
       \textbf{\code{fm}} (all FM points; colour by cluster: 1 = $\nu$, 0 = cosmic) + \textbf{\code{fm-nu}} (only the points R1rw calls $\nu$).
     \item \textbf{FM points:} R1rw per-hit $\nu$ score carried to the Wire-Cell 3D blobs (charge-weighted), Wire-Cell's own number of points per blob, sampled in the blob's
       slices and wire strips, t0-corrected x as Wire-Cell.

@@ -4,7 +4,8 @@
 Each pair folder SRC/<sample>/<pair>/ holds mabc-pr.zip (step-2 Bee layers of all the pair's events),
 mabc-pr-order.tsv (Bee index -> run/subrun/event) and <pair>.qlpctree.tar.gz (step 1). For every requested event, in
 the order given, this copies the event's step-2 layers into data/<k>/<k>-<layer>.json (k = 0, 1, ...) and adds
-data/<k>/<k>-op.json made from the tar by qlpc2op.py (flashes; op_pes_pred is empty there). Writes OUT.zip and
+data/<k>/<k>-op.json made from the tar by qlpc2op.py (flashes; op_pes_pred is empty there) and data/<k>/<k>-img-global.json
+by qlpc2img.py (step-1 imaging points, cluster_id = the op_cluster_ids numbering). Writes OUT.zip and
 OUT-order.txt ("<k> r<run>_s<subrun>_e<event> <sample>/<pair> <label>").
 
 Usage: wc_collect.py --src SRC --events EVENTS.tsv --out OUT.zip [--match GLOB]
@@ -68,6 +69,14 @@ def main():
             assert (int(d["runNo"]), int(d["subRunNo"]), int(d["eventNo"])) == rse, (op, rse)
             zout.write(op, f"data/{k}/{k}-op.json")
             layers.append("op")
+            # step-1 imaging points with the qlpctree cluster idents (= op_cluster_ids numbering of qlpc2op.py)
+            subprocess.run([sys.executable, os.path.join(HERE, "qlpc2img.py"), tar, od, "--events", "%d:%d:%d" % rse,
+                            "--first-index", str(k)], check=True, stdout=subprocess.DEVNULL)
+            img = os.path.join(od, "data", str(k), f"{k}-img-global.json")
+            di = json.load(open(img))
+            assert (int(di["runNo"]), int(di["subRunNo"]), int(di["eventNo"])) == rse, (img, rse)
+            zout.write(img, f"data/{k}/{k}-img-global.json")
+            layers.append("img-global")
             order.append("%d r%d_s%d_e%d %s/%s %s %s" % ((k,) + rse + (r["sample"], r["pair_id"], r["group"],
                                                                      ",".join(sorted(layers)))))
             print(order[-1].split()[:4], len(d["op_t"]), "flashes", flush=True)
