@@ -23,7 +23,7 @@
 \newcommand{\iss}[1]{\href{\gh/issues/#1}{\color{blue!60!black}\##1}}
 \newcommand{\doc}[1]{\href{\gh/blob/main/multi-modal-qlmatch/docs/#1}{\color{blue!60!black}\texttt{#1}}}
 \setlength{\tabcolsep}{4pt}
-\newcommand{\updated}{2026-11-22 14:50 UTC}
+\newcommand{\updated}{2026-12-05 01:20 UTC}
 % real beam-on agreement of the D-pretrained runs (filled when the reports finish)
 \newcommand{\PDfbReal}{\good{0.25}}
 \newcommand{\PDlpReal}{0.12}
@@ -442,6 +442,47 @@
   \end{columns}
 \end{frame}
 
+%---------------------------------------------------------------------
+\begin{frame}{5c. SBND: inclusive $\nu$ selection, FM (R1rw) vs Wire-Cell (\iss{18})}
+  \centering
+  \includegraphics[width=\linewidth]{../figures/gns/effpur_inclusive_A_R1rw_s0.png}\\[2pt]
+  \raggedright\scriptsize
+  Held-out BNB CV simulation (62,823 events, 3.44e18 POT) + real beam-off data (10,348 events, 533,780 gates, weight 1.48, X.~Ning's normalisation).
+  Signal: true vertex in the BDT $\nu$ FV, any flavour, CC or NC; a selected event counts only if its selected hits hold $\geq$60\% of the $\nu$ deposit.
+  Reference: blue NuCandidate curves of P.~Singh, 22 Oct 2026, p.~11. R1rw seed 0 shown. Plan: \doc{plan-generic-nu-sel.md}.
+\end{frame}
+
+%---------------------------------------------------------------------
+\begin{frame}{5d. SBND inclusive $\nu$ selection: numbers (3 seeds, \iss{18})}
+  \footnotesize
+  \begin{columns}[T]
+    \begin{column}{0.58\textwidth}
+      \centering\scriptsize
+      \fitw{\begin{tabular}{lcccccc}
+        \toprule
+        & \multicolumn{2}{c}{inclusive $\nu$} & \multicolumn{2}{c}{$\nu_\mu$ CC} & beam-off & out-of-AV \\
+        selection & eff & purity & eff & purity & pass & bkg \\
+        \midrule
+        WC 1--2 (NuCandidate) & 0.865 & 0.606 & 0.958 & 0.485 & 5.98\% & 4709 \\
+        WC 1--3 (+ PR cosmic tagger) & 0.812 & 0.649 & 0.894 & 0.517 & 3.48\% & 3175 \\
+        FM, $p > 0.5$ & \good{0.872} & \good{0.660} & \good{0.968} & \good{0.529} & \good{1.59\%} & 2825 \\
+        FM at WC 1--2 eff.\ ($p >$ 0.69--0.73; $\nu_\mu$CC 0.81--0.85) & 0.865 & \good{0.695} & 0.958 & \good{0.598} & \good{1.00\%} & 1997 \\
+        \bottomrule
+      \end{tabular}}\\[3pt]
+      FM: mean of R1rw seeds 0--2; spread $\leq$0.008 (purity), $\leq$0.002 (efficiency). Statistical errors $\approx$0.003.
+      Beam-off weight B (Run 1 only, 1.22) moves purities by $\leq$0.003.
+    \end{column}
+    \begin{column}{0.40\textwidth}
+      \begin{itemize}\setlength{\itemsep}{3pt}
+        \item \textbf{The FM beats Wire-Cell's NuCandidate stage on both axes}: higher efficiency and purity at $p > 0.5$; at equal efficiency, purity 0.695 vs 0.606.
+        \item \textbf{Where the purity comes from:} 4$\times$ fewer beam-off cosmics selected (1.6\% vs 6.0\%) and fewer $\nu$ from outside the AV (2,825 vs 4,709). Background in the AV but outside the FV is unchanged ($\approx$5,700): neither selection has a vertex cut yet.
+        \item The FM passes fewer beam-off events than its own real-data teacher (WC 1--2 labels) and than WC 1--3.
+        \item \textbf{Open:} our WC $\nu_\mu$CC efficiency (0.96) is above P.~Singh's 81\%; purity matches (0.49 vs 0.55).
+      \end{itemize}
+    \end{column}
+  \end{columns}
+\end{frame}
+
 %=====================================================================
 \begin{frame}{6. Paper fairness (F1, F2)}
   \footnotesize
@@ -478,7 +519,7 @@
     \item \textbf{Labels in the data-like domain: clear.} With labelled data-like events, the simulation score comes back (0.911 vs 0.919). That is an upper bound, not a recipe for real data. On real data, 2D data-like training recovered only part of the gap.
     \item \textbf{FM paradigm: clear in D, weak on real data so far.} In D (3 seeds): from the S backbone every freezing mode transfers worse; from the D backbone \emph{partial} freezing transfers best (6 blocks frozen 0.767, 49\% of the gap, sim labels only), while full fine-tuning gives the gain back (0.652 vs 0.631). On real beam-on the gain is small (0.25 vs 0.20). \textit{Haiwang to confirm the summary.}
     \item \textbf{Real-data validation: clear for now.} Overlay results overstate real-data performance; Wire-Cell wins on beam-on. The D test ranks methods the same way as real data, but recovering in D (0.911) brings only 0.34 on real data: the modelled width shift is a partial proxy. Fine-tuning on $\approx$1,900 WC-labelled real events (D5) does not help yet: too few $\nu$ events (98).
-    \item \textbf{SBND: clear.} SBND pretraining gives the best model (T1 0.921, 3 seeds) ahead of MicroBooNE transfer (0.903) and scratch (0.804), and nearly matches Wire-Cell (0.931) at 1\% labels. Light in pretraining beats light at the head here too. \textbf{On real SBND data (E4) the gap is present}: agreement with Wire-Cell falls from 0.9 (sim) to 0.5--0.65 on beam-on, and models select about 2/3 of Wire-Cell's beam-on excess; the cause (width?) is not tested yet. \textit{Haiwang to confirm the summary.}
+    \item \textbf{SBND: clear.} SBND pretraining gives the best model (T1 0.921, 3 seeds) ahead of MicroBooNE transfer (0.903) and scratch (0.804), and nearly matches Wire-Cell (0.931) at 1\% labels. Light in pretraining beats light at the head here too. \textbf{On real SBND data (E4) the gap is present}: agreement with Wire-Cell falls from 0.9 (sim) to 0.5--0.65 on beam-on, and models select about 2/3 of Wire-Cell's beam-on excess; the cause (width?) is not tested yet. \textbf{Inclusive $\nu$ selection (\iss{18}):} on held-out simulation + real beam-off, the FM (R1rw) beats Wire-Cell's NuCandidate stage in efficiency (0.872 vs 0.865) and purity (0.660 vs 0.606; 0.695 at equal efficiency), mainly by rejecting beam-off cosmics and out-of-AV $\nu$. \textit{Haiwang to confirm the summary.}
     \item \textbf{Paper fairness: not clear.} The width-fair comparison (F1) has not been run, and the ME1 headline depends on categories 3--4. \textit{Haiwang to summarise.}
   \end{enumerate}
 \end{frame}
